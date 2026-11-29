@@ -99,9 +99,9 @@ class Design:
     """
 
     heat_outdoor_c: float = -27.0
-    heat_indoor_c: float = 21.0
+    heat_indoor_c: float = 21.1  # 70 °F, Manual S's default winter indoor
     cool_outdoor_c: float = 28.0
-    cool_indoor_c: float = 24.0
+    cool_indoor_c: float = 23.9  # 75 °F, Manual S's default summer indoor
     ground_c: float = 5.6  # design soil temperature for ground-coupled surfaces
     altitude_m: float = 723.0
     cool_outdoor_w: float = 0.0100
@@ -262,7 +262,7 @@ def natural_ach(cfm50: float, volume_m3: float, n_factor: float = 20.0) -> float
 
 
 def infiltration_ua(
-    ach: float, volume_m3: float, indoor_c: float = 21.0, altitude_m: float = 0.0
+    ach: float, volume_m3: float, indoor_c: float = 21.1, altitude_m: float = 0.0
 ) -> float:
     """Conductance of air leakage, W/K, at a given air-change rate."""
     return ach * volume_m3 / 3600.0 * rho_cp(indoor_c, altitude_m)

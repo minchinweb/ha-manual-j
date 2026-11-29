@@ -220,9 +220,11 @@ def room_geometry(summary: dict, nominal: Nominal, name: str = "") -> Geometry:
     volume = summary.get("volume_m3")
     if not floor and width and depth:
         floor = width * depth
-        notes.append(
-            f"Floor area {floor:.1f} m², as a rectangle {width:.2f} m by {depth:.2f} m."
-        )
+        if not (summary.get("width_m") and summary.get("depth_m")):
+            # a side taken from the walls is a guess; a typed width and depth is not
+            notes.append(
+                f"Floor area {floor:.1f} m², as a rectangle {width:.2f} m by {depth:.2f} m."
+            )
     if not height:
         wall_heights = [w["height_m"] for w in walls if w.get("height_m")]
         if volume and floor:

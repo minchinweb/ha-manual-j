@@ -227,7 +227,8 @@ function drawEquipment(d) {
       row("Located in", d.furnace_room || "not set"),
       row("Design size (heat loss at design)", watts(hd.load_w)),
       row("Actual size (high stage output)", watts(h.capacity_w)),
-      row("Actual ÷ design", fmt(h.ratio, 2)),
+      row("Heating size factor (actual ÷ design)", fmt(h.ratio, 2)),
+      row("Allowed heating size factor", fmt(hd.min_ratio, 2) + " to " + fmt(hd.max_ratio, 2)),
       row("Allowed up to", watts(hd.max_w)),
       row("Low stage ÷ design", h.low_stage_ratio === null ? "–" : fmt(h.low_stage_ratio, 2)),
       row("Airflow at the temperature rise", fmt(h.airflow_m3s * CFM_PER_M3S, 0, " CFM"))));

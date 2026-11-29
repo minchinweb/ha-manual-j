@@ -346,8 +346,21 @@ def test_width_and_depth_give_a_rectangle_and_size_the_walls():
     assert geo.volume_m3 == pytest.approx(30.0)
     # a south wall runs along the width, an east wall along the depth
     assert geo.walls == pytest.approx((10.0, 7.5))
-    assert any("rectangle" in n for n in geo.notes)
+    # typed sizes are not assumed, so they get no note
+    assert not any("rectangle" in n for n in geo.notes)
     assert any("Wall areas assumed" in n for n in geo.notes)
+
+
+def test_a_side_taken_from_the_walls_is_noted_as_assumed():
+    room = {
+        "title": "Den",
+        "depth_m": 3.0,
+        "height_m": 2.5,
+        "walls": [_wall("N", length_m=5.0)],
+    }
+    geo = room_geometry(room, Nominal())
+    assert geo.floor_m2 == pytest.approx(15.0)
+    assert any("rectangle" in n for n in geo.notes)
 
 
 def test_two_cross_wall_lengths_and_a_height_give_the_room():

@@ -99,6 +99,8 @@ def calculate(project: Project) -> dict:
         "heating_design": {
             "load_w": heat_total,
             "max_w": heat_total * project.heating_max_ratio,
+            "min_ratio": 1.0,  # Manual S, Table N2.5: heating size factor, lower limit
+            "max_ratio": project.heating_max_ratio,
         },
         "cooling_design": {
             "load_total_w": sens_total + lat_total,

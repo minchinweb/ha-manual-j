@@ -30,6 +30,8 @@ from .project import calculate
 
 # Without a sensible rating, the AC's sensible capacity is taken as this share.
 SENSIBLE_SHARE = 0.8
+# Without a furnace's AFUE, its efficiency is taken as this fraction.
+ASSUMED_AFUE = 0.95
 # Without the downloaded dew points, cooling humidity is the default.
 HUMIDITY_NOTE = (
     "Cooling humidity is the default outdoor humidity: the historical weather "
@@ -150,9 +152,11 @@ def equipment_from(
             stages["low"] = float(data["input_low_w"])
         afue = data.get("afue")
         if afue is None:
-            warnings.append("Furnace AFUE is not given, so it is taken as 100%.")
+            warnings.append(
+                f"Furnace AFUE is not given, so it is taken as {ASSUMED_AFUE:.0%}."
+            )
         blower = tuple((float(f), float(p)) for f, p in data.get("blower") or ())
-        furnace = Furnace(stages, efficiency=afue or 1.0, blower=blower)
+        furnace = Furnace(stages, efficiency=afue or ASSUMED_AFUE, blower=blower)
         furnace_area = data.get("area_id")
     ac = None
     if acs and acs[0].get("total_w"):

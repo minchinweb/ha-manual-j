@@ -133,11 +133,11 @@ def test_no_equipment_is_none():
     assert equipment_from({"furnaces": [], "air_conditioners": []})[:2] == (None, None)
 
 
-def test_missing_afue_is_taken_as_full_efficiency():
+def test_missing_afue_is_taken_as_95_percent():
     furnace, _, _, warnings = equipment_from(
         {"furnaces": [{"input_high_w": 10000.0, "afue": None}]}
     )
-    assert furnace.efficiency == 1.0
+    assert furnace.efficiency == pytest.approx(0.95)
     assert any("AFUE" in w for w in warnings)
 
 

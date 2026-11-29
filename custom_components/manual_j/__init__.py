@@ -41,6 +41,7 @@ from .house_model import default_r_values
 from .panel import async_register, tab
 
 CONFIG_SCHEMA = cv.config_entry_only_config_schema(DOMAIN)
+PLATFORMS = ["sensor"]
 
 
 async def async_setup(hass, config) -> bool:
@@ -77,6 +78,7 @@ async def async_setup_entry(hass, entry) -> bool:
     entry.async_create_background_task(
         hass, downloaded_summary(hass), f"{DOMAIN} historical weather"
     )
+    await hass.config_entries.async_forward_entry_setups(entry, PLATFORMS)
     return True
 
 
@@ -87,4 +89,4 @@ async def async_unload_entry(hass, entry) -> bool:
     hass.data.get(NEEDS, {}).pop(DOMAIN, None)
     hass.data.get(DEFAULTS, {}).pop(DOMAIN, None)
     hass.bus.async_fire(NEEDS_EVENT)
-    return True
+    return await hass.config_entries.async_unload_platforms(entry, PLATFORMS)
