@@ -107,10 +107,16 @@ async def async_setup_entry(
     async_add_entities(
         [
             DesignTemperature(
-                coordinator, entry, "heat_outdoor_c", "Heating design outdoor temperature"
+                coordinator,
+                entry,
+                "heat_outdoor_c",
+                "Heating design outdoor temperature",
             ),
             DesignTemperature(
-                coordinator, entry, "cool_outdoor_c", "Cooling design outdoor temperature"
+                coordinator,
+                entry,
+                "cool_outdoor_c",
+                "Cooling design outdoor temperature",
             ),
         ]
     )
