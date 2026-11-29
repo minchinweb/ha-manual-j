@@ -13,6 +13,7 @@ from custom_components.manual_j.manual_s import (
     Furnace,
     check_cooling,
     check_heating,
+    cooling_max_ratio,
 )
 
 
@@ -46,8 +47,34 @@ def test_cooling_capacity_falls_with_hotter_outdoors():
 
 
 def test_cooling_check_uses_design_temperature():
-    ac = AirConditioner(total_w=10000.0, sensible_w=7500.0)
+    ac = AirConditioner(total_w=10000.0, sensible_w=7000.0)
     check = check_cooling(9000.0, 6000.0, ac, Design(cool_outdoor_c=35.0))
     assert check["capacity_total_w"] == pytest.approx(10000.0)
     assert check["verdict"] == "ok"
     assert check["ratio"] == pytest.approx(10000.0 / 9000.0)
+
+
+def test_the_total_limit_depends_on_the_load():
+    # Table N2.3.1: 1.20 up to 24,000 BTU/h (about 7,030 W), 1.15 above
+    assert cooling_max_ratio(7000.0) == pytest.approx(1.20)
+    assert cooling_max_ratio(7100.0) == pytest.approx(1.15)
+
+
+def test_a_small_system_over_its_limit_is_oversized():
+    ac = AirConditioner(total_w=7500.0, sensible_w=5000.0)
+    check = check_cooling(6000.0, 4500.0, ac, Design(cool_outdoor_c=35.0))
+    assert check["max_ratio"] == pytest.approx(1.20)
+    assert check["verdict"] == "oversized"
+
+
+def test_a_total_below_0_90_is_undersized():
+    ac = AirConditioner(total_w=8000.0, sensible_w=6000.0)
+    check = check_cooling(9000.0, 6000.0, ac, Design(cool_outdoor_c=35.0))
+    assert check["verdict"] == "undersized"
+
+
+def test_too_little_latent_capacity_is_undersized():
+    ac = AirConditioner(total_w=10000.0, sensible_w=8000.0)
+    check = check_cooling(9000.0, 6000.0, ac, Design(cool_outdoor_c=35.0))
+    assert check["latent_ratio"] == pytest.approx(2000.0 / 3000.0)
+    assert check["verdict"] == "undersized"

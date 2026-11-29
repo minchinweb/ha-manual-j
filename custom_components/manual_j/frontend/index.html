@@ -247,7 +247,8 @@ function drawEquipment(d) {
       row("Allowed up to, total", fmt(cd.max_total_w, 0, " W") + " · " + fmt(cd.max_total_w / TON_W, 2, " tons")),
       row("Actual size, total, at design outdoor", fmt(c.capacity_total_w, 0, " W") + " · " + fmt(c.capacity_total_w / TON_W, 2, " tons")),
       row("Actual ÷ design, total", fmt(c.ratio, 2)),
-      row("Actual ÷ design, sensible", fmt(c.sensible_ratio, 2))));
+      row("Actual ÷ design, sensible", fmt(c.sensible_ratio, 2)),
+      row("Allowed cooling size factor (total)", fmt(cd.min_ratio, 2) + " to " + fmt(cd.max_ratio, 2))));
   } else {
     panels.push(el("div", { class: "panel" }, el("h3", {}, "Air conditioner"),
       row("Design size, total (cooling load)", fmt(cd.load_total_w, 0, " W") + " · " + fmt(cd.load_total_w / TON_W, 2, " tons")),

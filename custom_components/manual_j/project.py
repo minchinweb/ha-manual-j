@@ -14,7 +14,14 @@ from .air import rho_cp
 from .building import Design, Room
 from .manual_d import Run, available_static, evaluate_run, round_size_for_friction
 from .manual_j import room_load
-from .manual_s import AirConditioner, Furnace, check_cooling, check_heating
+from .manual_s import (
+    COOLING_MIN_RATIO,
+    AirConditioner,
+    Furnace,
+    check_cooling,
+    check_heating,
+    cooling_max_ratio,
+)
 
 
 @dataclass(frozen=True)
@@ -32,7 +39,8 @@ class Project:
         branch_max_mps: Velocity limit for branch duct, m/s.
         trunk_max_mps: Velocity limit for trunk duct, m/s.
         heating_max_ratio: Largest acceptable furnace-to-load ratio.
-        cooling_max_ratio: Largest acceptable AC-to-load ratio.
+        cooling_max_ratio: Largest acceptable AC-to-load ratio; None for Manual
+            S's limit for the load.
     """
 
     rooms: tuple[Room, ...]
@@ -46,7 +54,7 @@ class Project:
     branch_max_mps: float = 4.6  # 900 fpm
     trunk_max_mps: float = 6.1  # 1200 fpm
     heating_max_ratio: float = 1.4
-    cooling_max_ratio: float = 1.15
+    cooling_max_ratio: float | None = None
 
 
 def calculate(project: Project) -> dict:
@@ -91,6 +99,11 @@ def calculate(project: Project) -> dict:
         "ua_w_per_k": ua_total,
     }
 
+    cooling_limit = (
+        project.cooling_max_ratio
+        if project.cooling_max_ratio is not None
+        else cooling_max_ratio(sens_total + lat_total)
+    )
     # The design size is what the loads call for, whether or not the equipment
     # is configured; the installed size, when there is one, is checked against it.
     equipment: dict = {
@@ -105,7 +118,9 @@ def calculate(project: Project) -> dict:
         "cooling_design": {
             "load_total_w": sens_total + lat_total,
             "load_sensible_w": sens_total,
-            "max_total_w": (sens_total + lat_total) * project.cooling_max_ratio,
+            "max_total_w": (sens_total + lat_total) * cooling_limit,
+            "max_ratio": cooling_limit,
+            "min_ratio": COOLING_MIN_RATIO,
         },
     }
     system_flow = 0.0

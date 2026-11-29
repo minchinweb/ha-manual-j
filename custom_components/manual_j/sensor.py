@@ -72,11 +72,13 @@ class DesignTemperature(CoordinatorEntity[DesignCoordinator], SensorEntity):
         entry: ConfigEntry,
         key: str,
         name: str,
+        icon: str,
     ) -> None:
-        """Name the sensor and tie it to the integration's device."""
+        """Name the sensor, give it its icon, and tie it to the integration's device."""
         super().__init__(coordinator)
         self._key = key
         self._attr_name = name
+        self._attr_icon = icon
         self._attr_unique_id = f"{entry.entry_id}_{key}"
         self._attr_device_info = DeviceInfo(
             identifiers={(DOMAIN, entry.entry_id)}, name=entry.title
@@ -111,12 +113,14 @@ async def async_setup_entry(
                 entry,
                 "heat_outdoor_c",
                 "Heating design outdoor temperature",
+                "mdi:snowflake-thermometer",
             ),
             DesignTemperature(
                 coordinator,
                 entry,
                 "cool_outdoor_c",
                 "Cooling design outdoor temperature",
+                "mdi:sun-thermometer",
             ),
         ]
     )

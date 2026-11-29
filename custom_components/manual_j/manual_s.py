@@ -15,6 +15,16 @@ import math
 from .air import rho_cp
 from .building import Design
 
+BTU_H_PER_W = 3.41214
+# Manual S, Table N2.3.1 (single-speed, standard sizing condition): the total
+# size factor's upper limit, which depends on the total cooling load.
+COOLING_SMALL_BTUH = 24000.0
+COOLING_MAX_RATIO_SMALL = 1.20
+COOLING_MAX_RATIO_LARGE = 1.15
+# Its lower limit for total and sensible, and the latent's lower limit.
+COOLING_MIN_RATIO = 0.90
+LATENT_MIN_RATIO = 1.00
+
 
 @dataclass(frozen=True)
 class Furnace:
@@ -96,24 +106,55 @@ def check_heating(
     }
 
 
+def cooling_max_ratio(total_load_w: float) -> float:
+    """Manual S's upper limit on the total cooling size factor, for a load in W."""
+    if total_load_w * BTU_H_PER_W <= COOLING_SMALL_BTUH:
+        return COOLING_MAX_RATIO_SMALL
+    return COOLING_MAX_RATIO_LARGE
+
+
 def check_cooling(
     total_w: float,
     sensible_w: float,
     ac: AirConditioner,
     design: Design,
-    max_ratio: float = 1.15,
+    max_ratio: float | None = None,
 ) -> dict:
-    """Manual S for cooling: total and sensible capacity against the loads."""
+    """Manual S for cooling: total, sensible and latent capacity against the loads.
+
+    The total size factor is at most ``max_ratio`` (by default, Table N2.3.1's
+    limit for the load) and at least 0.90; the sensible is at least 0.90, and
+    the latent at least 1.00.
+    """
     cap_total, cap_sensible = ac.capacity_at(design.cool_outdoor_c)
+    limit = cooling_max_ratio(total_w) if max_ratio is None else max_ratio
     ratio = cap_total / total_w if total_w > 0 else math.inf
+    sensible_ratio = cap_sensible / sensible_w if sensible_w > 0 else math.inf
+    latent_load = total_w - sensible_w
+    latent_ratio = (
+        (cap_total - cap_sensible) / latent_load if latent_load > 0 else None
+    )
+    if (
+        ratio < COOLING_MIN_RATIO
+        or sensible_ratio < COOLING_MIN_RATIO
+        or (latent_ratio is not None and latent_ratio < LATENT_MIN_RATIO)
+    ):
+        verdict = "undersized"
+    elif ratio > limit:
+        verdict = "oversized"
+    else:
+        verdict = "ok"
     return {
         "load_total_w": total_w,
         "load_sensible_w": sensible_w,
         "capacity_total_w": cap_total,
         "capacity_sensible_w": cap_sensible,
         "ratio": ratio,
-        "sensible_ratio": cap_sensible / sensible_w if sensible_w > 0 else math.inf,
-        "verdict": _verdict(ratio, max_ratio),
+        "max_ratio": limit,
+        "min_ratio": COOLING_MIN_RATIO,
+        "sensible_ratio": sensible_ratio,
+        "latent_ratio": latent_ratio,
+        "verdict": verdict,
         "airflow_m3s": cap_sensible
         / (rho_cp(design.cool_indoor_c, design.altitude_m) * design.cool_rise_k),
     }
