@@ -131,9 +131,7 @@ def check_cooling(
     ratio = cap_total / total_w if total_w > 0 else math.inf
     sensible_ratio = cap_sensible / sensible_w if sensible_w > 0 else math.inf
     latent_load = total_w - sensible_w
-    latent_ratio = (
-        (cap_total - cap_sensible) / latent_load if latent_load > 0 else None
-    )
+    latent_ratio = (cap_total - cap_sensible) / latent_load if latent_load > 0 else None
     if (
         ratio < COOLING_MIN_RATIO
         or sensible_ratio < COOLING_MIN_RATIO
