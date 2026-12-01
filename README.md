@@ -24,6 +24,7 @@ It needs [House Structure](https://github.com/minchinweb/ha-house-structure)
 installed first: the rooms, walls, roofs, windows, ducts, furnace, air
 conditioner and detached buildings are all House Structure parts.
 
+<!-- ha-marketplace:exclude-start -->
 [![Open your Home Assistant instance and open this repository in the Marketplace.](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=minchinweb&repository=ha-manual-j&category=integration)
 
 1. Click the button above. It opens this repository in the Marketplace
@@ -44,6 +45,7 @@ instead (download it, then restart Home Assistant). Without either, copy
 folder and restart. Until that restart Home Assistant doesn't know Manual J is
 there, and the **Add integration** link says it "does not support
 configuration via the UI".
+<!-- ha-marketplace:exclude-end -->
 
 It needs Home Assistant 2025.3 or later. It switches nothing. It downloads the
 historical weather for the home location from
