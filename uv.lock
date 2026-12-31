@@ -1583,7 +1583,7 @@ wheels = [
 
 [[package]]
 name = "minchin-tasks"
-version = "1.2.0"
+version = "1.3.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "colorama" },
@@ -1592,21 +1592,21 @@ dependencies = [
     { name = "taplo" },
     { name = "validate-pyproject" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/c6/ab/e955cbfdef02b71ff214a449706cba3783b39c142a5eabd6887cc7905143/minchin_tasks-1.2.0.tar.gz", hash = "sha256:4f6143fe229af11b694df87050401d19f55d3c9747243d626cc64e4d52d490d7", size = 9833, upload-time = "2026-10-23T04:55:45.793Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/09/20/4f33e491ce50a42816c1a2b84ac5f890f79bcd085986959ef276a230af12/minchin_tasks-1.3.0.tar.gz", hash = "sha256:fcc254f65f9f98063513dcf137236dbf195863d69dd9a5c40550bb360252e64e", size = 18231, upload-time = "2026-12-24T03:23:22.882Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/18/3f/6d26dc632f1bdfb883b99e1a0521961b56020d865f41d228a7844dabcfd2/minchin_tasks-1.2.0-py3-none-any.whl", hash = "sha256:504f356c804d1e3d1935daaed5b2fe7e7037dc61b6ae692d9a9260c1ceaa93ce", size = 8977, upload-time = "2026-10-23T04:56:03.372Z" },
+    { url = "https://files.pythonhosted.org/packages/a2/e8/a15ea829fec444aac809d06b4b497f40ffdad6464acab4d8a586c43461c6/minchin_tasks-1.3.0-py3-none-any.whl", hash = "sha256:d69f3252e107e73ab6cd037407989710ad5cf18b876a8a86bb3590abcfa658a9", size = 16682, upload-time = "2026-12-24T03:23:39.787Z" },
 ]
 
 [[package]]
 name = "minchin-text"
-version = "7.0.0"
+version = "7.1.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "colorama" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/d7/25/3485653a25ac71e3f598350f4caa884ca366d0d22b224dc6e3994d6520e9/minchin_text-7.0.0.tar.gz", hash = "sha256:8b7791afe9ceebff03f6c44c51178e4d2ced0d72d72646b44ea566e3ae36190e", size = 12087, upload-time = "2025-10-25T05:17:33.217Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/5a/f3/cfae7f19a155167b7d8d364fed8c374d3ed246a0e3866c2a491ac040a772/minchin_text-7.1.0.tar.gz", hash = "sha256:e76949e0f39b3eab4bbfcb825974fb7ae479ea9bc1fc12d80270e55f81a87414", size = 18424, upload-time = "2026-12-13T04:27:07.503Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/91/89/208fcd4ef7edef644cbe5be6bd268367836d92054c3fb2f7885efb548c8c/minchin_text-7.0.0-py3-none-any.whl", hash = "sha256:9c7d247c982753b2d9ce515d71d8e5bc7ed108fffc41a4167b8ae585cefd984a", size = 9207, upload-time = "2025-10-25T05:17:51.441Z" },
+    { url = "https://files.pythonhosted.org/packages/d4/2e/65689ea6c5a6c6bfe4f00363571535db3f274811fa555cc18e8ea79aa622/minchin_text-7.1.0-py3-none-any.whl", hash = "sha256:ec9f20454ea0378cc8fb73af14b818f27e84b2071ca2026ce72b15e899a20956", size = 14957, upload-time = "2026-12-13T04:27:22.937Z" },
 ]
 
 [[package]]
